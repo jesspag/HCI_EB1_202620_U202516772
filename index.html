@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal | Panel de Organización</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Encabezado y puente de navegación entre las 3 pantallas -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🌱</span>
+        <div class="brand-text">
+          <strong>Huerto Vecinal</strong>
+          <span>Coordinación comunitaria</span>
+        </div>
+      </a>
+
+      <nav class="segment-nav" aria-label="Cambiar de perfil o pantalla">
+        <a href="index.html" class="nav-link active" aria-current="page">1. Organizadores</a>
+        <a href="pantalla2.html" class="nav-link">2. Participantes</a>
+        <a href="pantalla3.html" class="nav-link">3. Adultos mayores</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Presentación del segmento -->
+    <section class="hero-banner">
+      <span class="segment-badge">Segmento 1 · Adultos organizadores</span>
+      <h1>Coordinación de jornadas y recursos</h1>
+      <p>Planifica nuevas jornadas de mantenimiento y mantén actualizado qué herramientas comunitarias están disponibles para el barrio.</p>
+    </section>
+
+    <!-- Funcionalidad 1: Crear / organizar nueva jornada -->
+    <section class="card" aria-labelledby="titulo-jornada">
+      <div class="card-header">
+        <h2 id="titulo-jornada">Crear / organizar una nueva jornada</h2>
+        <p>Completa los datos para registrar la jornada y evitar esfuerzos duplicados en el huerto.</p>
+      </div>
+
+      <form action="#" method="post">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="org-nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="org-nombre"
+              name="nombre_completo"
+              class="form-control"
+              placeholder="Ej. Carlos Mendoza Rojas"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="org-rol">Rol en la jornada</label>
+            <select id="org-rol" name="rol" class="form-control" required>
+              <option value="" disabled selected>Selecciona un rol...</option>
+              <option value="coordinador">Coordinador general de jornada</option>
+              <option value="herramientas">Encargado de herramientas e insumos</option>
+              <option value="riego">Responsable de riego y compostaje</option>
+              <option value="guia">Guía de siembra y parcelas</option>
+              <option value="logistica">Logística y bienvenida vecinal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="org-fecha">Fecha de la jornada</label>
+            <input
+              type="date"
+              id="org-fecha"
+              name="fecha"
+              class="form-control"
+              required
+            >
+          </div>
+
+          <div class="form-group full-width">
+            <label for="org-materiales">Materiales que deberá llevar la persona</label>
+            <textarea
+              id="org-materiales"
+              name="materiales"
+              class="form-control"
+              placeholder="Ej. Guantes de jardinería, botella de agua, sombrero y semillas de perejil..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Enviar jornada</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Funcionalidad 2: Herramientas de organización disponibles -->
+    <section class="card" aria-labelledby="titulo-herramientas">
+      <div class="card-header">
+        <h2 id="titulo-herramientas">Herramientas de organización disponibles</h2>
+        <p>Activa o desactiva las herramientas y recursos que se encuentran disponibles por el momento en el huerto.</p>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-item">
+          <div class="tool-info">
+            <strong>Tablero de parcelas</strong>
+            <small>Mapa de asignación y estado de camas de cultivo</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-status"></span>
+          </label>
+        </div>
+
+        <div class="tool-item">
+          <div class="tool-info">
+            <strong>Kit de palas y rastrillos</strong>
+            <small>6 juegos en caseta comunitaria</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-status"></span>
+          </label>
+        </div>
+
+        <div class="tool-item">
+          <div class="tool-info">
+            <strong>Sistema de riego y regaderas</strong>
+            <small>Manguera principal y 4 regaderas</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-status"></span>
+          </label>
+        </div>
+
+        <div class="tool-item">
+          <div class="tool-info">
+            <strong>Carretilla de abono</strong>
+            <small>En mantenimiento de rueda</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-status"></span>
+          </label>
+        </div>
+
+        <div class="tool-item">
+          <div class="tool-info">
+            <strong>Banco de semillas compartidas</strong>
+            <small>Hortalizas de temporada y flores ornamentales</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="switch-input" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-status"></span>
+          </label>
+        </div>
+
+        <div class="tool-item">
+          <div class="tool-info">
+            <strong>Tijeras de podar</strong>
+            <small>Préstamo temporal en parcela norte</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-status"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Asociación de Barrios · Iniciativa Huerto Vecinal
+  </footer>
+
+</body>
+</html>

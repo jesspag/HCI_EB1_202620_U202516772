@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal | Participación en Parcelas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Encabezado y navegación compartida -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🌱</span>
+        <div class="brand-text">
+          <strong>Huerto Vecinal</strong>
+          <span>Espacio de participación</span>
+        </div>
+      </a>
+
+      <nav class="segment-nav" aria-label="Cambiar de perfil o pantalla">
+        <a href="index.html" class="nav-link">1. Organizadores</a>
+        <a href="pantalla2.html" class="nav-link active" aria-current="page">2. Participantes</a>
+        <a href="pantalla3.html" class="nav-link">3. Adultos mayores</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Saludo superior -->
+    <section class="hero-banner">
+      <span class="segment-badge">Segmento 2 · Adultos participantes</span>
+      <h1>Hola de nuevo, Andrea</h1>
+      <p>Revisa qué tareas ya completaron otros vecinos antes de venir y registra tu próxima actividad en el huerto.</p>
+    </section>
+
+    <!-- 2. Menú desplegable de tareas completadas por otros -->
+    <details class="accordion-box">
+      <summary>
+        <span>✅ Tareas completadas recientemente por otros vecinos (4)</span>
+        <span class="accordion-chevron" aria-hidden="true">▼</span>
+      </summary>
+      <div class="accordion-content">
+        <p class="accordion-hint">
+          Consulta esta lista antes de planificar tu visita para evitar repetir tareas ya realizadas.
+        </p>
+
+        <ul class="completed-list">
+          <li class="completed-item">
+            <div class="completed-item-top">
+              <strong>Riego profundo de hortalizas (Parcela A)</strong>
+              <span class="badge badge-success">Completada</span>
+            </div>
+            <span class="completed-meta">Realizada por Luis G. · Ayer, 18:15</span>
+          </li>
+
+          <li class="completed-item">
+            <div class="completed-item-top">
+              <strong>Desmalezado del pasillo central</strong>
+              <span class="badge badge-success">Completada</span>
+            </div>
+            <span class="completed-meta">Realizada por Mariana P. · Hace 2 días</span>
+          </li>
+
+          <li class="completed-item">
+            <div class="completed-item-top">
+              <strong>Volteo de compostera comunitaria</strong>
+              <span class="badge badge-success">Completada</span>
+            </div>
+            <span class="completed-meta">Realizada por Diego R. · Hace 3 días</span>
+          </li>
+
+          <li class="completed-item">
+            <div class="completed-item-top">
+              <strong>Podado de lavandas y romero (Zona ornamental)</strong>
+              <span class="badge badge-success">Completada</span>
+            </div>
+            <span class="completed-meta">Realizada por Sofía V. · Hace 4 días</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 3. Funcionalidad principal: Registrar una actividad en una parcela (con doble verificación) -->
+    <section class="card" aria-labelledby="titulo-registro">
+      <div class="card-header">
+        <h2 id="titulo-registro">Registrar una actividad en una parcela</h2>
+        <p>Indica qué tarea realizarás para que el resto del barrio sepa que ya está cubierta.</p>
+      </div>
+
+      <form action="#" method="post">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="part-nombre">Nombre</label>
+            <input
+              type="text"
+              id="part-nombre"
+              name="nombre"
+              class="form-control"
+              placeholder="Ej. Andrea Morales"
+              value="Andrea Morales"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="part-fecha">Fecha</label>
+            <input
+              type="date"
+              id="part-fecha"
+              name="fecha"
+              class="form-control"
+              required
+            >
+          </div>
+
+          <div class="form-group full-width">
+            <label for="part-actividad">Actividad y parcela</label>
+            <input
+              type="text"
+              id="part-actividad"
+              name="actividad"
+              class="form-control"
+              placeholder="Ej. Siembra de lechugas y riego ligero en Parcela B"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-cancel">Cancelar</button>
+          <!-- Al pulsar Participar se abre el paso de doble verificación -->
+          <label for="confirm-modal" class="btn btn-primary" role="button" tabindex="0">
+            Participar
+          </label>
+        </div>
+
+        <!-- Modal de doble verificación (100% CSS, dentro del form para permitir envío real) -->
+        <input type="checkbox" id="confirm-modal" class="modal-toggle" aria-hidden="true">
+        <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-dialog">
+            <h3 id="modal-title">¿Estás seguro de registrar esta actividad?</h3>
+            <p>
+              Al confirmar, tu actividad quedará visible para toda la comunidad y otros vecinos evitarán duplicar este trabajo en la parcela seleccionada.
+            </p>
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary">Sí, confirmar registro</button>
+              <label for="confirm-modal" class="btn btn-cancel" role="button" tabindex="0">
+                Volver y revisar
+              </label>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. Sección Tus logros (despliegue en el mismo bloque sin cambiar de pantalla) -->
+    <section class="card" aria-labelledby="titulo-logros">
+      <div class="card-header">
+        <h2 id="titulo-logros">Tus logros</h2>
+        <p>Pulsa sobre cualquiera de tus actividades para consultar su estado y fecha de finalización sin salir de esta pantalla.</p>
+      </div>
+
+      <div class="achievements-grid">
+        <details class="achievement-card">
+          <summary>
+            <span class="achievement-title">🌿 Trasplante de albahaca (Parcela C)</span>
+            <span class="achievement-hint"></span>
+          </summary>
+          <div class="achievement-details">
+            <div class="detail-row">
+              <strong>Estado:</strong>
+              <span class="badge badge-success">Completado satisfactoriamente</span>
+            </div>
+            <div class="detail-row">
+              <strong>Fecha de finalización:</strong>
+              <span>18 de noviembre de 2026</span>
+            </div>
+            <p class="completed-meta">Los plantines enraizaron bien y el sustrato quedó abonado.</p>
+          </div>
+        </details>
+
+        <details class="achievement-card">
+          <summary>
+            <span class="achievement-title">💧 Revisión de riego por goteo (Parcela A)</span>
+            <span class="achievement-hint"></span>
+          </summary>
+          <div class="achievement-details">
+            <div class="detail-row">
+              <strong>Estado:</strong>
+              <span class="badge badge-warning">Completado parcialmente</span>
+            </div>
+            <div class="detail-row">
+              <strong>Fecha de finalización:</strong>
+              <span>05 de noviembre de 2026</span>
+            </div>
+            <p class="completed-meta">Se limpiaron 3 líneas; queda pendiente cambiar un conector lateral.</p>
+          </div>
+        </details>
+
+        <details class="achievement-card">
+          <summary>
+            <span class="achievement-title">🌻 Siembra de caléndulas ornamentales</span>
+            <span class="achievement-hint"></span>
+          </summary>
+          <div class="achievement-details">
+            <div class="detail-row">
+              <strong>Estado:</strong>
+              <span class="badge badge-success">Completado satisfactoriamente</span>
+            </div>
+            <div class="detail-row">
+              <strong>Fecha de finalización:</strong>
+              <span>22 de octubre de 2026</span>
+            </div>
+            <p class="completed-meta">Borde floral completo para atraer polinizadores al huerto.</p>
+          </div>
+        </details>
+
+        <details class="achievement-card">
+          <summary>
+            <span class="achievement-title">🧺 Cosecha comunitaria de tomates cherry</span>
+            <span class="achievement-hint"></span>
+          </summary>
+          <div class="achievement-details">
+            <div class="detail-row">
+              <strong>Estado:</strong>
+              <span class="badge badge-success">Completado satisfactoriamente</span>
+            </div>
+            <div class="detail-row">
+              <strong>Fecha de finalización:</strong>
+              <span>09 de octubre de 2026</span>
+            </div>
+            <p class="completed-meta">Se cosecharon 3.5 kg repartidos entre los vecinos participantes.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Asociación de Barrios · Iniciativa Huerto Vecinal
+  </footer>
+
+</body>
+</html>

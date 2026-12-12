@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal | Inicia un Nuevo Cultivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-mayores">
+
+  <!-- Encabezado y navegación compartida -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🌱</span>
+        <div class="brand-text">
+          <strong>Huerto Vecinal</strong>
+          <span>Vista accesible</span>
+        </div>
+      </a>
+
+      <nav class="segment-nav" aria-label="Cambiar de perfil o pantalla">
+        <a href="index.html" class="nav-link">1. Organizadores</a>
+        <a href="pantalla2.html" class="nav-link">2. Participantes</a>
+        <a href="pantalla3.html" class="nav-link active" aria-current="page">3. Adultos mayores</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Barra de accesibilidad: Alto contraste y Aa Letra -->
+    <section class="a11y-toolbar" aria-label="Opciones de accesibilidad visual">
+      <div class="a11y-group">
+        <span class="a11y-label">Visibilidad:</span>
+        <div>
+          <input type="checkbox" id="toggle-contrast" class="a11y-input">
+          <label for="toggle-contrast" class="contrast-btn">
+            <span aria-hidden="true">◐</span> Alto contraste
+          </label>
+        </div>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-label">Aa Letra:</span>
+        <div class="font-controls" role="radiogroup" aria-label="Tamaño de letra">
+          <div class="font-option">
+            <input type="radio" id="font-sm" name="font_size">
+            <label for="font-sm">Pequeña</label>
+          </div>
+          <div class="font-option">
+            <input type="radio" id="font-md" name="font_size" checked>
+            <label for="font-md">Normal</label>
+          </div>
+          <div class="font-option">
+            <input type="radio" id="font-lg" name="font_size">
+            <label for="font-lg">Grande</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensaje de bienvenida -->
+    <section class="hero-banner">
+      <span class="segment-badge">Segmento 3 · Adultos mayores</span>
+      <h1>¡Bienvenido al Huerto Vecinal!</h1>
+      <p>Nos alegra contar con tu experiencia. Si deseas leer más cómodo, usa los botones superiores de <strong>Alto contraste</strong> o <strong>Aa Letra</strong>.</p>
+    </section>
+
+    <!-- Sección principal: ¡Inicia un nuevo cultivo! -->
+    <section class="card" aria-labelledby="titulo-cultivo">
+      <div class="card-header">
+        <h2 id="titulo-cultivo">¡Inicia un nuevo cultivo!</h2>
+        <p>Activa las ayudas de guía o dictado por voz si lo prefieres, y completa los datos de tu cultivo.</p>
+      </div>
+
+      <!-- Opciones de asistencia: Guía paso a paso + Ingreso por voz -->
+      <div class="assist-bar">
+        <div class="assist-toggle">
+          <input type="checkbox" id="toggle-guide">
+          <label for="toggle-guide">
+            <span>📘 Guía para llenar los campos</span>
+            <span class="assist-state"></span>
+          </label>
+        </div>
+
+        <div class="assist-toggle">
+          <input type="checkbox" id="toggle-voice">
+          <label for="toggle-voice">
+            <span>🎙️ Ingresar campos por voz</span>
+            <span class="assist-state"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Aviso visible cuando se activa el ingreso por voz -->
+      <div class="voice-banner" role="status" aria-live="polite">
+        <span class="voice-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Modo dictado por voz listo</strong>
+          <p>Toca cualquier campo y habla despacio para transcribir automáticamente tus respuestas.</p>
+        </div>
+      </div>
+
+      <form action="#" method="post">
+        <div class="form-grid">
+          <!-- Campo 1: Nombre -->
+          <div class="form-group">
+            <label for="cultivo-nombre">
+              <span>1. Nombre</span>
+              <span class="voice-chip">🎙️ Dictar</span>
+            </label>
+            <input
+              type="text"
+              id="cultivo-nombre"
+              name="nombre"
+              class="form-control"
+              placeholder="Ej. Tomates de huerta o Rosa Elena"
+              required
+            >
+            <p class="guide-tip">
+              <strong>Guía:</strong> Escribe el nombre de la planta que vas a cultivar (por ejemplo: <em>Hierbabuena</em> o <em>Tomates</em>).
+            </p>
+          </div>
+
+          <!-- Campo 2: Tamaño del cultivo -->
+          <div class="form-group">
+            <label for="cultivo-tamano">
+              <span>2. Tamaño del cultivo</span>
+              <span class="voice-chip">🎙️ Dictar</span>
+            </label>
+            <select id="cultivo-tamano" name="tamano" class="form-control" required>
+              <option value="" disabled selected>Elige el espacio que ocuparás...</option>
+              <option value="pequeno">Pequeño (maceta o cajón elevado)</option>
+              <option value="mediano">Mediano (media parcela)</option>
+              <option value="grande">Grande (parcela completa)</option>
+            </select>
+            <p class="guide-tip">
+              <strong>Guía:</strong> Selecciona cuánto espacio necesita tu planta. Los cajones elevados son ideales si prefieres trabajar sin agacharte.
+            </p>
+          </div>
+
+          <!-- Campo 3: Tipo (comestibles u ornamentales) -->
+          <div class="form-group full-width">
+            <fieldset class="radio-fieldset">
+              <legend class="fieldset-legend">
+                <span>3. Tipo de planta</span>
+                <span class="voice-chip">🎙️ Dictar</span>
+              </legend>
+
+              <div class="radio-group">
+                <div class="radio-card">
+                  <input type="radio" id="tipo-comestible" name="tipo_cultivo" value="comestibles" required>
+                  <label for="tipo-comestible">
+                    <span aria-hidden="true">🥕</span>
+                    <div>
+                      <strong>Plantas comestibles</strong>
+                      <div><small>Verduras, frutas y hierbas aromáticas</small></div>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="radio-card">
+                  <input type="radio" id="tipo-ornamental" name="tipo_cultivo" value="ornamentales">
+                  <label for="tipo-ornamental">
+                    <span aria-hidden="true">🌸</span>
+                    <div>
+                      <strong>Plantas ornamentales</strong>
+                      <div><small>Flores y plantas decorativas para el barrio</small></div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <p class="guide-tip">
+                <strong>Guía:</strong> Elige <em>Plantas comestibles</em> si planeas cosechar alimentos, o <em>Plantas ornamentales</em> si son flores para embellecer el espacio.
+              </p>
+            </fieldset>
+          </div>
+
+          <!-- Campo 4: Duración del cultivo -->
+          <div class="form-group">
+            <label for="cultivo-duracion">
+              <span>4. Duración del cultivo</span>
+              <span class="voice-chip">🎙️ Dictar</span>
+            </label>
+            <select id="cultivo-duracion" name="duracion" class="form-control" required>
+              <option value="" disabled selected>Elige el tiempo aproximado...</option>
+              <option value="corto">Ciclo corto (1 a 2 meses)</option>
+              <option value="medio">Ciclo medio (3 a 4 meses)</option>
+              <option value="largo">Ciclo largo (5 a 6 meses o más)</option>
+              <option value="perenne">Todo el año (planta perenne)</option>
+            </select>
+            <p class="guide-tip">
+              <strong>Guía:</strong> Indica cuántos meses tardará tu planta en crecer o dar cosecha. Si no estás seguro, elige <em>Ciclo medio</em>.
+            </p>
+          </div>
+
+          <!-- Campo 5: Fecha con calendario -->
+          <div class="form-group">
+            <label for="cultivo-fecha">
+              <span>5. Fecha de inicio</span>
+              <span class="voice-chip">🎙️ Dictar</span>
+            </label>
+            <input
+              type="date"
+              id="cultivo-fecha"
+              name="fecha_inicio"
+              class="form-control"
+              required
+            >
+            <p class="guide-tip">
+              <strong>Guía:</strong> Pulsa sobre el recuadro o el ícono del calendario para elegir el día en que empezarás a sembrar.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Iniciar cultivo</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Asociación de Barrios · Iniciativa Huerto Vecinal
+  </footer>
+
+</body>
+</html>
